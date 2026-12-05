@@ -120,6 +120,13 @@ class PicdoriBentoHome extends StatelessWidget {
                 color: const Color(0xFFFDEDD4),
                 onTap: () => onSelect('all'),
               ),
+              const SizedBox(height: 14),
+              OutlinedButton.icon(
+                key: const ValueKey('picdori-home-goods'),
+                onPressed: () => onSelect('goods'),
+                icon: const Icon(Icons.album_outlined),
+                label: const Text('굿즈 출력 · 미니 CD'),
+              ),
               if (recentSummary case final summary?) ...[
                 const SizedBox(height: 14),
                 Material(

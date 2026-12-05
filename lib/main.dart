@@ -14,6 +14,7 @@ import 'services/output_saver.dart';
 import 'services/photo_importer.dart';
 import 'widgets/crop_editor.dart';
 import 'ui/picdori_bento.dart';
+import 'ui/goods_print_page.dart';
 import 'ui/photo_compare.dart';
 import 'ui/library_pages.dart';
 import 'ui/management_pages.dart';
@@ -404,6 +405,13 @@ class _EditorPageState extends State<EditorPage> {
   }
 
   Future<void> _openTool(String tool) async {
+    if (tool == 'goods') {
+      if (_busy || _saving) return;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(builder: (_) => const GoodsPrintPage()),
+      );
+      return;
+    }
     if (_busy || _saving) return;
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
